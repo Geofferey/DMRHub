@@ -29,19 +29,13 @@ import (
 // SerialPort is a serial device that a modem can be on.
 type SerialPort struct {
 	// Path is the name to put in the config: a stable link such as
-	// /dev/serial/by-id/usb-... when there is one, else the device.
+	// /dev/serial/by-id/usb-... when there is one, else the device. On
+	// Windows, the COM port, such as COM3.
 	Path string `json:"path"`
-	// Device is the device that Path names, when Path is a link.
+	// Device is the device that Path names, when Path is a link. On
+	// Windows, the kernel device behind the COM port, such as
+	// \Device\USBSER000.
 	Device string `json:"device,omitempty"`
-}
-
-// SerialPorts returns the serial ports of this host: the links of
-// /dev/serial/by-id and the /dev/serial0 and /dev/serial1 links of a
-// Raspberry Pi first, then the ttyACM, ttyUSB, ttyAMA and ttyS devices
-// that no link names. It lists a ttyS device only when the kernel found a
-// UART behind it.
-func SerialPorts() []SerialPort {
-	return serialPorts("/dev", "/sys/class/tty")
 }
 
 func serialPorts(dev, sys string) []SerialPort {

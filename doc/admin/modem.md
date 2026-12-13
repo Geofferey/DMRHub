@@ -1,13 +1,13 @@
 # MMDVM modem on a serial port
 
-DMRHub can drive an MMDVM modem board on a serial port, such as an MMDVM_HS hat, an MMDVM repeater board or a DVMega. Then DMRHub is a hotspot or a repeater by itself, with no MMDVMHost. To the network, the modem is one more repeater: its calls go to the hub, and the hub routes calls to it like to any other repeater.
+DMRHub can drive an MMDVM modem board on a serial port, such as an MMDVM_HS hat, an MMDVM repeater board or a DVMega, on Linux or Windows. Then DMRHub is a hotspot or a repeater by itself, with no MMDVMHost. To the network, the modem is one more repeater: its calls go to the hub, and the hub routes calls to it like to any other repeater.
 
 Set the modem on the **Modem** tab of the Setup page (`<siteurl>/admin/setup#modem`), or in the configuration file, with environment variables or with flags. See the `dmr.modem.*` keys in [Configuration](configuration.md#configuration-reference). A save on the Setup page restarts the modem, and calls on it stop for a few seconds.
 
 ## Set up the modem
 
 1. Pick the ID that the modem will use. You can enroll the repeater first: go to **Repeaters**, click **Enroll New Repeater**, and enter the ID. When no repeater has the ID, DMRHub makes one with no owner when the modem connects, and an admin assigns its owner on the Unassigned Repeaters page (see [Assign an owner](repeaters.md#assign-an-owner)). When the modem connects, DMRHub makes this repeater a modem repeater. After that, DMRHub refuses network logins with this ID.
-2. Give DMRHub access to the serial device. On most Linux systems the device belongs to the `dialout` or `uucp` group: add the user that runs DMRHub to that group. In Docker, add `--device /dev/ttyAMA0` (or your device) and `--group-add` with the group ID of the device.
+2. Give DMRHub access to the serial device. On most Linux systems the device belongs to the `dialout` or `uucp` group: add the user that runs DMRHub to that group. In Docker, add `--device /dev/ttyAMA0` (or your device) and `--group-add` with the group ID of the device. On Windows, the modem is a COM port, such as `COM3`: Device Manager shows its number under **Ports (COM & LPT)**. Only one program can have a COM port open, so close any other program that uses it.
 3. Add the modem settings. For example, for a simplex hotspot on 438.800 MHz:
 
    ```yaml
@@ -33,7 +33,7 @@ The other keys set the levels, the offsets, the inversions and the delays of the
 
 On the **Modem** tab:
 
-- **Serial port** lists the serial ports that the server finds: the names in `/dev/serial/by-id` first, which stay the same after a reboot, then the `ttyACM`, `ttyUSB`, `ttyAMA` and `ttyS` devices. Choose **Another path** to type a path that is not listed.
+- **Serial port** lists the serial ports that the server finds: the names in `/dev/serial/by-id` first, which stay the same after a reboot, then the `ttyACM`, `ttyUSB`, `ttyAMA` and `ttyS` devices. On Windows, it lists the COM ports that are plugged in, in the order of their numbers, each with its device, such as `COM5 (\Device\USBSER000)`. Choose **Another path** to type a path that is not listed.
 - The pill in the header of the **Modem** card shows the live state of the modem, from the replica that drives it.
 - **Test the modem** opens the serial port with the settings on the form, asks the board for its firmware, and sends it the frequencies and the settings. It saves nothing. It shows the firmware, the protocol, the modes of the board, and whether the board took the frequencies and the settings. While the modem runs on that port, the test does not open the port and shows the live state instead.
 

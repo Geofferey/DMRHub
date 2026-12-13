@@ -103,7 +103,7 @@ dmr:
   modem:
     # Drive an MMDVM modem board (MMDVM_HS hat, MMDVM repeater board, DVMega) on a serial port as a hotspot or repeater of this server
     enabled: false
-    # Serial device of the modem, such as /dev/ttyAMA0 or /dev/ttyACM0. Required when the modem is enabled
+    # Serial device of the modem, such as /dev/ttyAMA0 or /dev/ttyACM0, or a COM port such as COM3 on Windows. Required when the modem is enabled
     # port: ""
     # Speed of the serial port in baud: 9600, 19200, 38400, 57600, 115200, 230400, 460800 or 921600
     baud: 115200

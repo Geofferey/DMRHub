@@ -17,7 +17,7 @@
 //
 // The source code is available at <https://github.com/USA-RedDragon/DMRHub>
 
-//go:build !linux
+//go:build !linux && !windows
 
 package modem
 
@@ -26,9 +26,10 @@ import (
 	"runtime"
 )
 
-var errNoSerial = errors.New("serial ports are supported only on Linux, not " + runtime.GOOS)
+var errNoSerial = errors.New("serial ports are supported only on Linux and Windows, not " + runtime.GOOS)
 
-// OpenSerial returns an error: DMRHub sets up serial ports only on Linux.
+// OpenSerial returns an error: DMRHub sets up serial ports only on Linux
+// and Windows.
 func OpenSerial(string, int) (Port, error) {
 	return nil, errNoSerial
 }
